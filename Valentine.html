@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Someone Special </title>
+
+<style>
+    * {
+        box-sizing: border-box;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+    }
+
+    .card {
+        background: white;
+        width: 90%;
+        max-width: 340px;
+        padding: 30px 20px;
+        border-radius: 25px;
+        text-align: center;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+        animation: fadeIn 1.5s ease;
+    }
+
+    h2 {
+        color: #ff4d6d;
+        margin-bottom: 10px;
+    }
+
+    p {
+        color: #555;
+        font-size: 15px;
+    }
+
+    .question {
+        margin-top: 20px;
+        font-size: 20px;
+        color: #e91e63;
+        font-weight: bold;
+    }
+
+    .buttons {
+        margin-top: 25px;
+        position: relative;
+        height: 60px;
+    }
+
+    button {
+        padding: 10px 22px;
+        border: none;
+        border-radius: 25px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    #yes {
+        background: #ff4d6d;
+        color: white;
+        box-shadow: 0 5px 15px rgba(255,77,109,0.5);
+    }
+
+    #no {
+        background: #eee;
+        position: absolute;
+        right: 0;
+    }
+
+    .result {
+        display: none;
+        font-size: 20px;
+        color: #ff4d6d;
+        margin-top: 20px;
+        animation: pop 0.6s ease;
+    }
+
+    @keyframes fadeIn {
+        from {opacity: 0; transform: translateY(30px);}
+        to {opacity: 1; transform: translateY(0);}
+    }
+
+    @keyframes pop {
+        0% {transform: scale(0.7);}
+        70% {transform: scale(1.1);}
+        100% {transform: scale(1);}
+    }
+
+    /* Floating hearts */
+    .heart {
+        position: absolute;
+        color: rgba(255,255,255,0.6);
+        font-size: 18px;
+        animation: float 6s linear infinite;
+    }
+
+    @keyframes float {
+        from {transform: translateY(100vh); opacity: 1;}
+        to {transform: translateY(-10vh); opacity: 0;}
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>Hey ❤️</h2>
+    <p>I have something special to ask you…</p>
+
+    <div class="question">
+        Will you be my Valentine? 💕
+    </div>
+
+    <div class="buttons">
+        <button id="yes" onclick="yesClick()">Yes 😍</button>
+        <button id="no" onmouseover="moveNo()">No 🙈</button>
+    </div>
+
+    <div class="result" id="result">
+        You just made my heart smile 💘✨
+    </div>
+</div>
+
+<script>
+    function yesClick() {
+        document.getElementById("result").style.display = "block";
+        createHearts();
+    }
+
+ 
+    
+    function moveNo() {
+        let btn = document.getElementById("no");
+        let card = document.querySelector(".card");
+
+        // Get card dimensions
+        let cardWidth = card.offsetWidth;
+        let cardHeight = card.offsetHeight;
+
+        // Get button dimensions
+        let btnWidth = btn.offsetWidth;
+        let btnHeight = btn.offsetHeight;
+
+        // Generate random positions within card boundaries
+        let x = Math.random() * (cardWidth - btnWidth);
+        let y = Math.random() * (cardHeight - btnHeight);
+
+        // Apply absolute positioning inside the card
+        btn.style.position = "absolute";
+        btn.style.left = x + "px";
+        btn.style.top = y + "px";
+    }
+
+
+
+    function createHearts() {
+        for (let i = 0; i < 20; i++) {
+            let heart = document.createElement("div");
+            heart.className = "heart";
+            heart.innerHTML = "💖";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+    }
+</script>
+
+</body>
+</html>
